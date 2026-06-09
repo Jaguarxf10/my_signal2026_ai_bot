@@ -1,0 +1,17 @@
+services:
+  - type: worker
+    name: xauusd-signal-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHANNEL_ID
+        sync: false
+      - key: ALPHA_VANTAGE_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: SIGNAL_INTERVAL_HOURS
+        value: "4"
